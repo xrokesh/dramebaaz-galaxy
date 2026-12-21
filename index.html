@@ -44,7 +44,7 @@ p{margin:0}.tag{position:absolute;top:calc(14px + env(safe-area-inset-top,0px));
 .hub{position:absolute;inset:104px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffe6a4,#c07a2b);display:grid;place-items:center;font-size:26px;box-shadow:0 0 18px #ffbd68}
 .res{opacity:0;transform:translateY(14px);transition:.6s;margin-top:6px;min-height:150px}.res.show{opacity:1;transform:none}
 /* map */
-.map{position:relative;width:300px;height:452px;margin:6px 0}
+.map{position:relative;width:300px;height:480px;margin:6px 0}
 .map svg{position:absolute;inset:0}.map path{fill:none;stroke:#b9a5ff;stroke-width:2;stroke-dasharray:3 9;stroke-linecap:round;animation:dash 3s linear infinite}
 @keyframes dash{to{stroke-dashoffset:-48}}
 .node{position:absolute;width:74px;height:74px;border-radius:50%;border:1px solid #9a86e0;background:radial-gradient(circle at 32% 28%,#4b3a9e,#1a1347 70%);display:grid;place-items:center;font-size:32px;box-shadow:0 0 26px #987cffaa;cursor:pointer;animation:float 4s ease-in-out infinite;padding:0;color:inherit}
@@ -140,12 +140,12 @@ p{margin:0}.tag{position:absolute;top:calc(14px + env(safe-area-inset-top,0px));
 <section class="scene" id="s2">
  <h2><span class="g">Priyanka's</span> Galaxy</h2>
  <div class="map">
-  <svg viewBox="0 0 300 452"><path d="M60 350C10 300 15 255 55 215S205 235 240 265S290 120 225 70"/><path d="M97 368C135 414 185 410 205 388"/></svg>
-  <button class="node" style="left:23px;top:313px" onclick="go(1)">🪐<span>LUCKY ORBIT</span></button>
-  <button class="node" id="n-moon" style="left:18px;top:178px" onclick="go(3)">🌙<span>MEMORY MOON</span><b>✓</b></button>
-  <button class="node" id="n-neb" style="left:203px;top:228px" onclick="go(4)">💫<span>NOTE NEBULA</span><b>✓</b></button>
-  <button class="node" id="n-star" style="left:203px;top:342px" onclick="go(8)">🌌<span>STAR PORTRAIT</span><b>✓</b></button>
-  <button class="node lock" id="n-cake" style="left:188px;top:33px" onclick="cakeNode()">🎂<span>CAKE PLANET</span><b>✓</b></button>
+  <svg viewBox="0 0 300 480"><path d="M62 420C62 376 238 376 238 332C238 288 62 288 62 244C62 200 238 200 238 156C238 112 62 112 62 68"/></svg>
+  <button class="node" style="left:25px;top:383px" onclick="go(1)">🪐<span>LUCKY ORBIT</span></button>
+  <button class="node" id="n-moon" style="left:201px;top:295px" onclick="go(3)">🌙<span>MEMORY MOON</span><b>✓</b></button>
+  <button class="node" id="n-neb" style="left:25px;top:207px" onclick="go(4)">💫<span>NOTE NEBULA</span><b>✓</b></button>
+  <button class="node" id="n-star" style="left:201px;top:119px" onclick="go(8)">🌌<span>STAR PORTRAIT</span><b>✓</b></button>
+  <button class="node lock" id="n-cake" style="left:25px;top:31px" onclick="cakeNode()">🎂<span>CAKE PLANET</span><b>✓</b></button>
  </div>
  <p class="hint" id="hint">Tap a planet to explore it ✦</p>
 </section>
@@ -200,10 +200,10 @@ function say(sel,t){clearInterval(typer);const e=$(sel);e.textContent='';let i=0
 function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');setTimeout(()=>e.classList.remove('on'),2200)}
 function enter(n){if(n===8)pgStart();else if(window.pgStop)pgStop();$('#tag').textContent=n===7?'MADE WITH LOVE BY YOUR THARKI BESTIE':'MADE WITH LOVE BY ROKESH';clearInterval(mt);if(n===3){show(0);auto()}
  if(n===2){['moon','neb','cake','star'].forEach(k=>$('#n-'+k).classList.toggle('done',!!vis[k]));
-  $('#n-cake').classList.toggle('lock',!(vis.moon&&vis.neb));
-  $('#hint').textContent=vis.moon&&vis.neb?(vis.cake?'You found everything ✦':'The Cake Planet is open! 🎂'):'Tap a planet to explore it ✦'}
+  $('#n-cake').classList.toggle('lock',!(vis.moon&&vis.neb&&vis.star));
+  $('#hint').textContent=vis.moon&&vis.neb&&vis.star?(vis.cake?'You found everything ✦':'The Cake Planet is open! 🎂'):'Tap a planet to explore it ✦'}
  if(n===7){rain(22);setTimeout(()=>rain(14),5000);burst(innerWidth/2,innerHeight*.35,140);let k=0;const t=setInterval(()=>{burst(Math.random()*innerWidth,-10,26,1);if(++k>10)clearInterval(t)},700)}}
-function cakeNode(){const n=$('#n-cake');if(!(vis.moon&&vis.neb)){n.classList.add('shake');setTimeout(()=>n.classList.remove('shake'),400);toast('Visit the moon and the nebula first ✦')}else go(5)}
+function cakeNode(){const n=$('#n-cake');if(!(vis.moon&&vis.neb&&vis.star)){n.classList.add('shake');setTimeout(()=>n.classList.remove('shake'),400);toast('Visit the moon, the nebula and the portrait first ✦')}else go(5)}
 setTimeout(()=>say('#b0',"Psst… follow me, I'll show you around ✨"),1700);
 /* memory carousel */
 const caps=["Some moments are small, but they stay with us for a long time. 🌙","Park walks and easy smiles 🌳","Metro rides, full swag 😎","Walking in sync, always 🤍"],pols=$$('.pol'),dots=$('#dots');
